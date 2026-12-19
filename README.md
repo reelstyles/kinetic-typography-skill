@@ -4,7 +4,9 @@ Make a kinetic typography video with Claude Code, Codex or Cursor. You give your
 
 [<img src="previews/kinetic-type.gif" alt="Kinetic typography skill" width="640">](https://reelstyles.com/style/kinetic-type?utm_source=kinetic-typography-skill)
 
-The clip above was made with this kit. It is free, MIT licensed and needs no API key or video model. You can use it in paid work.
+The clip above was made with this kit. [Watch the full example film with sound](https://reelstyles.com/style/kinetic-type?utm_source=kinetic-typography-skill).
+
+This kit is free, MIT licensed and needs no API key or video model. You can use it in paid work.
 
 ## Install
 
