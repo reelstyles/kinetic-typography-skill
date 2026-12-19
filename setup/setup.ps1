@@ -98,7 +98,7 @@ function Wire($a) {
 
 function Test-Render {
   if (-not (NodeOk)) { Write-Host "Node.js >= $NODE_MIN is missing: setup.ps1 install"; return $false }
-  $w = Join-Path $env:TEMP 'reelstyles-smoke'
+  $w = Join-Path $env:TEMP 'kinetic-typography-skill-smoke'
   Remove-Item -Recurse -Force $w -ErrorAction SilentlyContinue; New-Item -ItemType Directory $w | Out-Null
   Copy-Item "$REPO/setup/test/index.html" $w
   Write-Host "Rendering a 5 s test film in $w ..."

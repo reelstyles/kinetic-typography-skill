@@ -20,9 +20,9 @@ import { homedir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 
-export const NAME = "reelstyles";
+export const NAME = "kinetic-typography-skill";
 export const AGENT_IDS = ["claude", "codex", "opencode", "cursor", "roo", "cline", "gemini", "copilot", "windsurf"];
-export const DESC = "Make an animated video in a ReelStyles style (whiteboard, cut-paper, cartoon, collage, 3D and more), animated in code and rendered with HyperFrames. Use for any video, film, Short, explainer or animation request.";
+export const DESC = "Free kinetic typography skill for Claude Code, Codex and Cursor. Turns your text into an animated type video, rendered as MP4 on your computer. Use when the user asks for kinetic typography, or for a video in this style.";
 export const SETUP_DESC = "Set up ReelStyles on this computer: checks and installs Node.js 22+, ffmpeg and Chrome for HyperFrames, connects the agent and renders a 5 s test film. Use when the user says \"set up ReelStyles\" or \"install ReelStyles\", or before the first ReelStyles video if setup has not passed.";
 
 // text of the pointers; `skill` and `setup` are paths to the two real SKILL.md files, `where` names the pack folder
@@ -65,14 +65,14 @@ function plan(agent, g, dir, home, repo) {
     claude:   g ? S(`${h}/.claude/skills`) : S(`${d}/.claude/skills`),
     codex:    g ? { ...S(`${h}/.agents/skills`), ...B(`${fwd(process.env.CODEX_HOME || `${h}/.codex`)}/AGENTS.md`) } : { ...S(`${d}/.agents/skills`), ...B(`${d}/AGENTS.md`) },
     opencode: g ? { ...S(`${h}/.agents/skills`), ...B(`${h}/.config/opencode/AGENTS.md`) } : { ...S(`${d}/.agents/skills`), ...B(`${d}/AGENTS.md`) },
-    cursor:   g ? S(`${h}/.cursor/skills`) : { ...S(`${d}/.agents/skills`), ...rule(`${d}/.cursor/rules/reelstyles.mdc`, `---\ndescription: ${DESC}\nalwaysApply: false\n---\n\n`) },
-    roo:      g ? { ...S(`${h}/.agents/skills`), ...rule(`${h}/.roo/rules/reelstyles.md`) } : { ...S(`${d}/.agents/skills`), ...rule(`${d}/.roo/rules/reelstyles.md`) },
+    cursor:   g ? S(`${h}/.cursor/skills`) : { ...S(`${d}/.agents/skills`), ...rule(`${d}/.cursor/rules/kinetic-typography-skill.mdc`, `---\ndescription: ${DESC}\nalwaysApply: false\n---\n\n`) },
+    roo:      g ? { ...S(`${h}/.agents/skills`), ...rule(`${h}/.roo/rules/kinetic-typography-skill.md`) } : { ...S(`${d}/.agents/skills`), ...rule(`${d}/.roo/rules/kinetic-typography-skill.md`) },
     // ponytail: global Cline rules go to ~/Documents/Cline/Rules; a OneDrive-redirected Documents folder is not looked up (skills in ~/.cline/skills still work)
-    cline:    g ? { ...S(`${h}/.cline/skills`), ...rule(`${h}/Documents/Cline/Rules/reelstyles.md`) } : { ...S(`${d}/.cline/skills`), ...rule(`${d}/.clinerules/reelstyles.md`) },
+    cline:    g ? { ...S(`${h}/.cline/skills`), ...rule(`${h}/Documents/Cline/Rules/kinetic-typography-skill.md`) } : { ...S(`${d}/.cline/skills`), ...rule(`${d}/.clinerules/kinetic-typography-skill.md`) },
     gemini:   g ? { ...S(`${h}/.agents/skills`), ...B(`${h}/.gemini/GEMINI.md`) } : { ...S(`${d}/.agents/skills`), ...B(`${d}/GEMINI.md`) },
     copilot:  g ? { ...S(`${h}/.copilot/skills`), ...B(`${h}/.copilot/copilot-instructions.md`) } : { ...S(`${d}/.github/skills`), ...S(`${d}/.agents/skills`), ...B(`${d}/.github/copilot-instructions.md`) },
-    windsurf: g ? { ...S(`${h}/.agents/skills`), ...rule(`${h}/.devin/rules/reelstyles.md`, `---\ntrigger: model_decision\ndescription: ${DESC}\n---\n\n`) }
-                : { ...S(`${d}/.agents/skills`), ...rule(`${d}/.devin/rules/reelstyles.md`, `---\ntrigger: model_decision\ndescription: ${DESC}\n---\n\n`) },
+    windsurf: g ? { ...S(`${h}/.agents/skills`), ...rule(`${h}/.devin/rules/kinetic-typography-skill.md`, `---\ntrigger: model_decision\ndescription: ${DESC}\n---\n\n`) }
+                : { ...S(`${d}/.agents/skills`), ...rule(`${d}/.devin/rules/kinetic-typography-skill.md`, `---\ntrigger: model_decision\ndescription: ${DESC}\n---\n\n`) },
   };
   return t[agent];
 }
@@ -93,14 +93,14 @@ export function detect(dir, home) {
   })[a]());
 }
 
-const MARK = /<!-- reelstyles:start -->[\s\S]*?<!-- reelstyles:end -->\r?\n?/;
+const MARK = /<!-- kinetic-typography-skill:start -->[\s\S]*?<!-- kinetic-typography-skill:end -->\r?\n?/;
 function write(f, body) {   // body: string = whole file, { block } = our marked block inside a user file
   const old = existsSync(f) ? readFileSync(f, "utf8") : "";
   let s = body;
   if (typeof body !== "string") {
     let kept = old.replace(MARK, "");
     if (kept && !kept.endsWith("\n")) kept += "\n";
-    s = `${kept}<!-- reelstyles:start -->\n## ReelStyles\n${body.block}\n<!-- reelstyles:end -->\n`;
+    s = `${kept}<!-- kinetic-typography-skill:start -->\n## ReelStyles\n${body.block}\n<!-- kinetic-typography-skill:end -->\n`;
   }
   if (old === s) return console.log(`  unchanged ${f}`);
   mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, s); console.log(`  wrote     ${f}`);
@@ -150,15 +150,15 @@ if (process.argv[1] && real(resolve(process.argv[1])) === real(fileURLToPath(imp
     const read = f => readFileSync(`${proj}/${f}`, "utf8");
     const fails = [];
     const ok = (c, m) => c || fails.push(m);
-    ok(read("AGENTS.md").startsWith("# mine\n") && read("AGENTS.md").split("reelstyles:start").length === 2, "AGENTS.md block not idempotent or user text lost");
+    ok(read("AGENTS.md").startsWith("# mine\n") && read("AGENTS.md").split("kinetic-typography-skill:start").length === 2, "AGENTS.md block not idempotent or user text lost");
     for (const r of [".agents/skills", ".claude/skills", ".cline/skills", ".github/skills"].map(r => `${proj}/${r}`).concat(`${home}/.cursor/skills`, `${home}/.claude/skills`)) {
       for (const n of [NAME, `${NAME}-setup`]) {
         const f = `${r}/${n}/SKILL.md`;
         ok(existsSync(f) && readFileSync(f, "utf8").startsWith(`---\nname: ${n}\ndescription: `), `bad skill ${r}/${n}`);
       }
     }
-    ok(read(".cursor/rules/reelstyles.mdc").startsWith("---\ndescription:"), "cursor mdc frontmatter");
-    ok(read(".devin/rules/reelstyles.md").startsWith("---\ntrigger: model_decision"), "devin rule frontmatter");
+    ok(read(".cursor/rules/kinetic-typography-skill.mdc").startsWith("---\ndescription:"), "cursor mdc frontmatter");
+    ok(read(".devin/rules/kinetic-typography-skill.md").startsWith("---\ntrigger: model_decision"), "devin rule frontmatter");
     ok(existsSync(`${home}/.codex/AGENTS.md`) && existsSync(`${home}/.copilot/copilot-instructions.md`) && existsSync(`${home}/.config/opencode/AGENTS.md`), "global files");
     for (const [f, s] of Object.entries(packFiles())) if (f.endsWith("SKILL.md")) ok(JSON.parse(s.split("\n")[2].slice(13)).length <= 1024, `${f} description > 1024`);
     rmSync(tmp, { recursive: true, force: true });

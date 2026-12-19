@@ -1,5 +1,5 @@
 ---
-name: reelstyles-setup
+name: kinetic-typography-skill-setup
 description: "Set up ReelStyles on this computer for the user's AI agent. Checks and installs Node.js 22+, ffmpeg, Chrome for HyperFrames (and Git Bash on Windows), connects ReelStyles to the user's agents (Claude Code, Codex, OpenCode, Cursor, Gemini CLI, GitHub Copilot, Cline, Windsurf, Roo Code), then renders a 5 s test film. Use when the user says \"set up ReelStyles\", \"install ReelStyles\", or before the first ReelStyles video if setup has not passed."
 ---
 
@@ -18,9 +18,9 @@ The scripts live in `setup/` at the root of the ReelStyles folder (two folders a
    - Node or git installed just now may need a new terminal before they are on the PATH. Then run `SETUP check` again until it prints READY.
 4. **Connect the agent.**
    - If your working folder is `<repo>` itself, skip this step: the folder already has `AGENTS.md`, `GEMINI.md`, `.claude/CLAUDE.md`, `.agents/skills/`, `.github/skills/` and `.cline/skills/`, which every supported agent reads.
-   - If the user works in another project folder, ask before you change it. Run `SETUP wire list` to see which agents are detected, tell the user which files `wire` will add there (short pointer files such as `.agents/skills/reelstyles/SKILL.md`, `.cursor/rules/reelstyles.mdc` or a marked block in `AGENTS.md` / `GEMINI.md`), and after a yes run `SETUP wire auto --dir <project>` (or `SETUP wire <agent>... --dir <project>`; agents: `claude codex opencode cursor roo cline gemini copilot windsurf`). It never copies the kits. Add `--global` if the user wants ReelStyles in every project. Claude Code users who installed the plugin need no wiring.
+   - If the user works in another project folder, ask before you change it. Run `SETUP wire list` to see which agents are detected, tell the user which files `wire` will add there (short pointer files such as `.agents/skills/kinetic-typography-skill/SKILL.md`, `.cursor/rules/kinetic-typography-skill.mdc` or a marked block in `AGENTS.md` / `GEMINI.md`), and after a yes run `SETUP wire auto --dir <project>` (or `SETUP wire <agent>... --dir <project>`; agents: `claude codex opencode cursor roo cline gemini copilot windsurf`). It never copies the kits. Add `--global` if the user wants ReelStyles in every project. Claude Code users who installed the plugin need no wiring.
 5. **Smoke test.** Run `SETUP test`. It renders a 5 s test film and prints the mp4 path and the render time. If it fails, run `SETUP check`, fix what it lists, and try again.
-6. **Report plainly.** Tell the user, in a few short lines: what was already there, what you installed, which files you added (or "none"), the test film's path and how long it took. End with: "ReelStyles is ready: ask me for a video in any style from STYLES.md" (`skills/reelstyles/STYLES.md`). If the user also asked for a film, go on with `skills/reelstyles/SKILL.md`.
+6. **Report plainly.** Tell the user, in a few short lines: what was already there, what you installed, which files you added (or "none"), the test film's path and how long it took. End with: "ReelStyles is ready: ask me for a video in any style from STYLES.md" (`skills/kinetic-typography-skill/STYLES.md`). If the user also asked for a film, go on with `skills/kinetic-typography-skill/SKILL.md`.
 
 Notes
 - Nothing here sends data anywhere: HyperFrames telemetry is switched off by the scripts. The first run downloads the HyperFrames npm package and, if no Chrome is installed, its headless Chrome.

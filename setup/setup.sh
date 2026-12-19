@@ -124,7 +124,7 @@ wire() {
 # ---------- test ----------
 test_render() {
   load_nvm; node_ok || { echo "Node.js >= $NODE_MIN is missing: bash setup/setup.sh install"; return 1; }
-  local w="${TMPDIR:-/tmp}/reelstyles-smoke" t0 t1
+  local w="${TMPDIR:-/tmp}/kinetic-typography-skill-smoke" t0 t1
   rm -rf "$w"; mkdir -p "$w"; cp "$REPO/setup/test/index.html" "$w/"
   echo "Rendering a 5 s test film in $w ..."
   t0=$(date +%s)
