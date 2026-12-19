@@ -1,0 +1,14 @@
+{
+  "name": "kinetic-typography-skill",
+  "description": "Free kinetic typography skill for Claude Code, Codex and Cursor. Turns your text into an animated type video, rendered as MP4 on your computer.",
+  "owner": {
+    "name": "ReelStyles"
+  },
+  "plugins": [
+    {
+      "name": "kinetic-typography-skill",
+      "source": "./",
+      "description": "Free kinetic typography skill for Claude Code, Codex and Cursor. Turns your text into an animated type video, rendered as MP4 on your computer."
+    }
+  ]
+}
